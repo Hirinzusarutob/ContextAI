@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+    <title>ContextAI — Your Intelligent Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✳</div>
+                <div>
+                    <h2>ContextAI</h2>
+                    <span>PERSONAL AI ASSISTANT</span>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <span>＋</span> New conversation
+            </button>
+
+            <div class="sidebar-section">
+                <p class="section-label">WORKSPACE</p>
+                <button class="nav-item active" data-view="chat">
+                    <span>◈</span> Assistant
+                </button>
+                <button class="nav-item" data-view="history">
+                    <span>◷</span> Chat history
+                </button>
+                <button class="nav-item" data-view="memory">
+                    <span>◇</span> Saved memory
+                </button>
+            </div>
+
+            <div class="history-section">
+                <p class="section-label">RECENT CONVERSATIONS</p>
+                <div id="sidebarHistory" class="sidebar-history">
+                    <p class="empty-sidebar">Your conversations will appear here.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="status-card">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>Context engine</strong>
+                        <small>Ready to assist</small>
+                    </div>
+                </div>
+                <button class="profile-button" id="settingsBtn">
+                    <div class="avatar">C</div>
+                    <div class="profile-info">
+                        <strong>My Workspace</strong>
+                        <small>Personal assistant</small>
+                    </div>
+                    <span class="settings-icon">⚙</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+                    <div>
+                        <p class="topbar-label">YOUR PERSONAL WORKSPACE</p>
+                        <h1 id="pageTitle">AI Assistant</h1>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="model-badge"><span class="status-dot"></span> Gemini AI</span>
+                    <button class="icon-button" id="clearChatBtn" title="Clear conversation">⌫</button>
+                </div>
+            </header>
+
+            <section class="view active" id="chatView">
+                <div class="chat-scroll" id="chatScroll">
+                    <div class="welcome-screen" id="welcomeScreen">
+                        <div class="welcome-orb">
+                            <div class="orb-core">✳</div>
+                        </div>
+                        <p class="eyebrow">INTELLIGENCE THAT REMEMBERS CONTEXT</p>
+                        <h2>Think better.<br><span>Do more.</span></h2>
+                        <p class="welcome-description">
+                            Meet your context-aware AI assistant. Ask questions,
+                            explore ideas, and continue conversations with useful context.
+                        </p>
+
+                        <div class="suggestion-grid">
+                            <button class="suggestion-card" data-prompt="Help me plan my day productively.">
+                                <span>◷</span>
+                                <strong>Plan my day</strong>
+                                <small>Organize tasks and priorities</small>
+                            </button>
+                            <button class="suggestion-card" data-prompt="Explain artificial intelligence in simple terms.">
+                                <span>✧</span>
+                                <strong>Learn something</strong>
+                                <small>Understand complex topics</small>
+                            </button>
+                            <button class="suggestion-card" data-prompt="Give me creative ideas for a new project.">
+                                <span>◇</span>
+                                <strong>Explore ideas</strong>
+                                <small>Brainstorm something new</small>
+                            </button>
+                            <button class="suggestion-card" data-prompt="Help me write a professional email.">
+                                <span>✎</span>
+                                <strong>Write with AI</strong>
+                                <small>Create clear communication</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="messages" id="messages"></div>
+                    <div class="typing-indicator hidden" id="typingIndicator">
+                        <div class="message-avatar assistant-avatar">✳</div>
+                        <div class="typing-bubbles"><span></span><span></span><span></span></div>
+                        <small>ContextAI is thinking...</small>
+                    </div>
+                </div>
+
+                <div class="composer-area">
+                    <div class="context-strip">
+                        <span>✧</span>
+                        Context-aware responses
+                        <span class="context-divider">·</span>
+                        Your saved memory stays in this browser
+                    </div>
+                    <form class="composer" id="chatForm">
+                        <textarea id="messageInput" rows="1"
+                            placeholder="Message ContextAI..." autocomplete="off"></textarea>
+                        <div class="composer-actions">
+                            <div class="composer-tools">
+                                <button type="button" class="tool-button" id="voiceBtn" title="Voice input">🎙</button>
+                                <span class="input-hint">Enter to send · Shift + Enter for new line</span>
+                            </div>
+                            <button type="submit" class="send-button" id="sendBtn" aria-label="Send message">
+                                <span>↑</span>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="disclaimer">ContextAI can make mistakes. Verify important information.</p>
+                </div>
+            </section>
+
+            <section class="view secondary-view" id="historyView">
+                <div class="page-content">
+                    <div class="page-heading">
+                        <p class="eyebrow">YOUR WORKSPACE</p>
+                        <h2>Conversation history</h2>
+                        <p>Return to your previous conversations.</p>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </section>
+
+            <section class="view secondary-view" id="memoryView">
+                <div class="page-content">
+                    <div class="page-heading">
+                        <p class="eyebrow">PERSONALIZATION</p>
+                        <h2>Your saved memory</h2>
+                        <p>Save useful details to help personalize future conversations.</p>
+                    </div>
+                    <div class="memory-panel">
+                        <div class="memory-panel-header">
+                            <div>
+                                <h3>Memory collection</h3>
+                                <p>These details are stored locally in your browser.</p>
+                            </div>
+                            <span class="memory-count" id="memoryCount">0 items</span>
+                        </div>
+                        <form id="memoryForm" class="memory-form">
+                            <input id="memoryInput" type="text" maxlength="500"
+                                placeholder="Add something ContextAI should remember...">
+                            <button type="submit">＋ Add memory</button>
+                        </form>
+                        <div id="memoryList" class="memory-list"></div>
+                    </div>
+                    <p class="privacy-note">Your saved memories are stored in this browser, not in a cloud memory account.</p>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <span>✳ ContextAI</span>
+                <span>Designed for smarter conversations.</span>
+            </footer>
+        </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settingsModal">
+        <div class="settings-modal">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">PREFERENCES</p>
+                    <h2>Workspace settings</h2>
+                </div>
+                <button class="icon-button" id="closeSettingsBtn" aria-label="Close settings">✕</button>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Voice responses</strong>
+                    <p>Read assistant responses aloud.</p>
+                </div>
+                <input type="checkbox" id="voiceResponseToggle">
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Context memory</strong>
+                    <p>Include your saved memories in requests.</p>
+                </div>
+                <input type="checkbox" id="memoryToggle" checked>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Clear local data</strong>
+                    <p>Remove locally stored chats and memories.</p>
+                </div>
+                <button class="danger-button" id="clearDataBtn">Clear data</button>
+            </div>
+            <p class="modal-footnote">Your Gemini API key remains on the server in your .env file.</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
