@@ -56,3 +56,7 @@ Never share or upload your `.env` file. Keep your API key private.
 ## License
 
 Created for educational and development purposes.
+
+## Live Demo
+
+[Open ContextAI](https://contextai-jggq.onrender.com)
